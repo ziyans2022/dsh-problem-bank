@@ -2,6 +2,12 @@
 
 版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)。早期版本（0.5.x）是快速迭代期，行为变更多；0.6.0 起的数据格式有 schema 版本号，升级路径见各条目的「升级」。
 
+## [Unreleased]
+
+### 修复
+
+- **近重复检测里空集的 Jaccard 约定不一致**：`computeSubgraphSimilarity` 把「两边都空」记为 1，`findNearDuplicates` 外层却用 `size || 1` 得到 0。现在两处统一为 1（两题都没标 abilities 或 supporting 时视为一致），`supportingOverlap` / `abilityOverlap` 返回值同步修正。两题都没标 abilities 时总分比以前高 0.15。
+
 ## [0.6.2] — 2026-10-30
 
 ### 新增
